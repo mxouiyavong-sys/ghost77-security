@@ -26,6 +26,7 @@ MAX_BODY = 2_000_000
 SIGNER = Signer.from_env()
 QUOTA = flight_recorder.QuotaStore()
 COPYRIGHT = "© 2026 M.X."
+PUBLIC_BASE = os.environ.get("GHOST77_PUBLIC_BASE", "https://ghost77-five-services.onrender.com").rstrip("/")
 SERVICE_TOKEN = os.environ.get("GHOST77_SERVICE_TOKEN", "")  # trusted caller (ACP seller): skips free-tier quota
 STRIPE_LINKS = dict(DEFAULT_STRIPE_LINKS)
 try:
@@ -122,7 +123,7 @@ def page_service(s):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(s['title'])} — Agent GhOsT77</title><meta name="description" content="{html.escape(s['tagline'])}">
 <meta property="og:title" content="{html.escape(s['title'])} — Agent GhOsT77"><meta property="og:description" content="{html.escape(s['tagline'])}">
-<meta property="og:image" content="/assets/og/{s['slug']}.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{PUBLIC_BASE}/assets/og/{s['slug']}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{PUBLIC_BASE}/assets/og/{s['slug']}.png"><link rel="canonical" href="{PUBLIC_BASE}/services/{s['slug']}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icons/{s['slug']}.svg"><style>:root{{--a:{a}}}{CSS}</style></head><body><div class="wrap">
 <p><a href="/">← All Agent GhOsT77 services</a></p>
 <h1><img class="icon" src="/assets/icons/{s['slug']}.svg" alt="">{html.escape(s['title'])}</h1>

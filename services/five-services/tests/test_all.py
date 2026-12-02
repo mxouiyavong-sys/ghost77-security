@@ -355,7 +355,7 @@ class TestHTTP(unittest.TestCase):
         c, h = self.j("GET", "/health"); self.assertEqual(c, 200); self.assertTrue(h["ok"]); self.assertEqual(len(h["services"]), 5)
         for s in h["services"]:
             c, t, body = self.call("GET", f"/services/{s}")
-            self.assertEqual(c, 200); self.assertIn(b"\xc2\xa9 2026 M.X.", body); self.assertIn(f"/assets/og/{s}.png".encode(), body)
+            self.assertEqual(c, 200); self.assertIn(b"\xc2\xa9 2026 M.X.", body); self.assertIn(f"https://ghost77-five-services.onrender.com/assets/og/{s}.png".encode(), body)
             self.assertNotIn(b"github.com/Ghost77", body)
             self.assertEqual(self.call("GET", f"/assets/og/{s}.png")[1], "image/png")
             self.assertEqual(self.call("GET", f"/assets/icons/{s}.svg")[1], "image/svg+xml")

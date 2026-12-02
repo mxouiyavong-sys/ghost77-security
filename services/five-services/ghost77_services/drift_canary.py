@@ -98,6 +98,15 @@ def _assert_public_https(url: str):
             raise ValueError("target resolves to a private/internal address (blocked)")
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Redirects are refused so a public URL cannot bounce the canary to an internal address."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ValueError("target redirected (%s); redirects are not followed" % code)
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
 def http_target(url: str, prompt_field="prompt", response_path="output", headers: dict | None = None,
                 timeout=30, allow_private=False) -> Callable[[str], str]:
     if not allow_private:
@@ -107,7 +116,9 @@ def http_target(url: str, prompt_field="prompt", response_path="output", headers
         body = json.dumps({prompt_field: prompt}).encode()
         req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json",
                                                               "User-Agent": "ghost77-drift-canary/0.1", **(headers or {})})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        if not allow_private:
+            _assert_public_https(url)  # re-check at call time (DNS rebinding)
+        with (_OPENER if not allow_private else urllib.request.build_opener()).open(req, timeout=timeout) as r:
             raw = r.read(2_000_000).decode("utf-8", "replace")
         try:
             out = _get_path(json.loads(raw), response_path)
