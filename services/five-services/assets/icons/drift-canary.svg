@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="drift-canary">
+<rect width="64" height="64" rx="14" fill="#11111c"/>
+<rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#facc15" stroke-opacity=".35"/>
+<polyline points="6,40 16,40 21,28 27,46 33,22 38,40 58,40" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="46,8 58,28 34,28" fill="none" stroke="#facc15" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="46,14 46,21" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="46" cy="25" r="1.2" fill="#facc15"/>
+</svg>

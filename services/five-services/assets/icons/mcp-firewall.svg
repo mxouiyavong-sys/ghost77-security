@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="mcp-firewall">
+<rect width="64" height="64" rx="14" fill="#11111c"/>
+<rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#f43f5e" stroke-opacity=".35"/>
+<polygon points="32,8 52,15 50,36 32,56 14,36 12,15" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="16,24 48,24" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="18,34 46,34" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="24,44 40,44" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="28,24 28,34" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="38,34 38,44" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
