@@ -117,6 +117,20 @@ These are grades from independent scanners, not a promise the site cannot be hac
 
 Fresh public checks re-run on 11 November 2026, 4:51–4:53 PM ET, are recorded in [TEST-RESULTS.md](TEST-RESULTS.md).
 
+## New: five trust services for AI agents
+
+Live API and demos: https://ghost77-five-services.onrender.com · source: [services/five-services/](services/five-services/)
+
+| Service | Price | Buy |
+| --- | --- | --- |
+| Agent Flight Recorder (signed, hash-chained action logs) | Free 100 receipts/mo · Solo $27/mo · Team $77/mo | [Solo $27/mo](https://buy.stripe.com/5kQ8wRfIoebd9g67Yigbm13) |
+| MCP & Skill Firewall (pre-install scan, signed report) | $17 scan · $47/mo watch · $144 Verified Safe badge | [Scan $17](https://buy.stripe.com/fZu5kF8fWaZ1boea6qgbm11) · [Badge $144](https://buy.stripe.com/6oU4gB3ZGaZ1aka7Yigbm12) |
+| Agent-to-Agent Escrow API (Shadow Verification v2) | 1%–2% settlement fee; $0 on Base Sepolia Testnet | Base Sepolia Testnet only |
+| Silent AI Drift & Hallucination Canary | $27/mo per bot · $77/mo agency | [Per bot $27/mo](https://buy.stripe.com/9B68wR0Nu5EH3VMbaugbm14) |
+| Pre-Sign Wallet & Contract Guard | $14/mo personal · $37/mo traders | [Personal $14/mo](https://buy.stripe.com/3cIaEZ7bSgjl77Y6Uegbm15) |
+
+Also payable in USDC on Base: `0xb4632E82c44d32Bf9a627A3C8F5c5Ef19549Bd74`.
+
 ## Files in this repo
 
 | File | Purpose |
@@ -131,6 +145,7 @@ Fresh public checks re-run on 11 November 2026, 4:51–4:53 PM ET, are recorded 
 | [LICENSE](LICENSE) | MIT for `tools/`, `tests/`, and `schemas/`; all rights reserved for the rest |
 | [SOURCES.md](SOURCES.md) | Public URLs these prices and links were taken from |
 | [TEST-RESULTS.md](TEST-RESULTS.md) | Fresh public scanner and TLS/header results for the live site |
+| [services/five-services/](services/five-services/) | Source and tests for the five Agent GhOsT77 trust services (Flight Recorder, MCP & Skill Firewall, Escrow API on Base Sepolia Testnet, Drift Canary, Wallet Guard), live at https://ghost77-five-services.onrender.com |
 | [tools/validate_catalog.py](tools/validate_catalog.py) | Standard-library validator for the catalog files |
 | [tests/](tests/) | Automated tests for the validator and the catalog |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to report bugs, propose changes, and run the checks |

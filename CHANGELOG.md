@@ -6,6 +6,7 @@ All notable changes to this repository are listed here. The format follows [Keep
 
 ### Added
 
+- `services/five-services/`: source, tests (44) and assets for five new trust services — Agent Flight Recorder, MCP & Skill Firewall, Agent-to-Agent Escrow API (Base Sepolia Testnet), Silent AI Drift & Hallucination Canary, and Pre-Sign Wallet & Contract Guard — live at https://ghost77-five-services.onrender.com.
 - OpenSSF Best Practices Passing badge for this repository, with a link to the public badge page. This is a self-assessed badge, not a SOC 2 or ISO certification and not a degree.
 
 ### Changed
