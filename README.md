@@ -4,7 +4,7 @@ Clear fixes. Honest reviews. Your authorization first.
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mxouiyavong-sys/ghost77-security/badge)](https://scorecard.dev/viewer/?uri=github.com/mxouiyavong-sys/ghost77-security)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16655/badge)](https://www.bestpractices.dev/en/projects/16655/passing)
-[![DEUSPROOF certificate of birth](https://deusproof.com/api/verify/c6a2a712-061b-41a9-945e-8c9ea9bade50/badge.svg)](https://deusproof.com/verify/c6a2a712-061b-41a9-945e-8c9ea9bade50)
+[![DEUSPROOF certificate of birth](https://deusproof.com/api/verify/f552651d-3167-4541-8f6f-060732ab0983/badge.svg)](https://deusproof.com/verify/f552651d-3167-4541-8f6f-060732ab0983)
 
 The Scorecard badge is an automated [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/mxouiyavong-sys/ghost77-security) for this public sales repository. OpenSSF Best Practices: Passing (ghost77-security repo) is a self-assessed [Passing badge](https://www.bestpractices.dev/en/projects/16655/passing) for this catalog. Neither is a SOC 2 or ISO certification, and neither is a degree.
 

@@ -415,12 +415,14 @@ class TestHTTP(unittest.TestCase):
     def test_stripe_slots_and_usdc(self):
         body = self.call("GET", "/services/mcp-firewall")[2].decode()
         self.assertIn('href="https://buy.stripe.com/fZu5kF8fWaZ1boea6qgbm11"', body); self.assertIn(USDC_WALLET, body)
-        self.assertIn('data-stripe-slot="mcp_firewall_watch" href="#usdc"', body)
-        server.STRIPE_LINKS["mcp_firewall_watch"] = "https://buy.stripe.com/test_abc"
+        self.assertIn('data-stripe-slot="mcp_firewall_watch" href="https://buy.stripe.com/aFa7sNdAg2svboeguOgbm17"', body)
+        saved = server.STRIPE_LINKS.pop("mcp_firewall_watch")
         try:
-            self.assertIn('href="https://buy.stripe.com/test_abc"', self.call("GET", "/services/mcp-firewall")[2].decode())
+            self.assertIn('data-stripe-slot="mcp_firewall_watch" href="#usdc"', self.call("GET", "/services/mcp-firewall")[2].decode())
         finally:
-            server.STRIPE_LINKS.pop("mcp_firewall_watch")
+            server.STRIPE_LINKS["mcp_firewall_watch"] = saved
+        for slot in ("flight_recorder_team", "drift_canary_agency", "wallet_guard_trader"):
+            self.assertTrue(server.STRIPE_LINKS[slot].startswith("https://buy.stripe.com/"))
         c, k = self.j("GET", "/.well-known/ghost77-signing-key.json"); self.assertEqual(len(k["public_key"]), 64)
         c, p = self.j("GET", "/api/pricing"); self.assertEqual(len(p["stripe_slots"]), 9)
 
