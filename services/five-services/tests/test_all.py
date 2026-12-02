@@ -4,6 +4,7 @@ import base64
 import io
 import json
 import os
+import struct
 import sys
 import tempfile
 import unittest
@@ -363,6 +364,64 @@ class TestHTTP(unittest.TestCase):
         self.assertEqual(self.call("GET", "/")[0], 200)
         self.assertEqual(self.call("GET", "/assets/../server.py")[0], 404)
         self.assertEqual(self.call("GET", "/nope")[0], 404)
+
+    def callh(self, method, path, body=None, headers=None):
+        env = {}
+        setup_testing_defaults(env)
+        raw = json.dumps(body).encode() if body is not None else b""
+        env.update(REQUEST_METHOD=method, PATH_INFO=path, CONTENT_LENGTH=str(len(raw)), **{"wsgi.input": io.BytesIO(raw)})
+        env.update(headers or {})
+        st = {}
+        out = b"".join(server.app(env, lambda s, h: st.update(s=s, h=dict(h))))
+        return int(st["s"].split()[0]), st["h"], out
+
+    def test_facebook_og_and_head(self):
+        og = b"https://ghost77-five-services.onrender.com/og-image.png"
+        c, t, body = self.call("GET", "/")
+        self.assertEqual(c, 200)
+        self.assertIn("text/html", t)
+        self.assertIn(b'property="og:image" content="' + og + b'"', body)
+        self.assertIn(b'property="og:image:type" content="image/png"', body)
+        self.assertIn(b'property="og:image:width" content="1200"', body)
+        self.assertIn(b'property="og:image:height" content="630"', body)
+        self.assertIn(b'property="og:image:alt"', body)
+        self.assertIn("property=\"og:title\" content=\"Agent GhOsT77 — Trust tools for AI agents\"".encode(), body)
+        self.assertIn(b'property="og:description"', body)
+        self.assertIn(b'property="og:type" content="website"', body)
+        self.assertIn(b'property="og:url" content="https://ghost77-five-services.onrender.com/"', body)
+        self.assertIn(b'name="twitter:card" content="summary_large_image"', body)
+        self.assertIn(b'name="twitter:image" content="' + og + b'"', body)
+        self.assertIn(b"\xc2\xa9 2026 M.X.", body)
+
+        c, h, head_body = self.callh("HEAD", "/")
+        self.assertEqual(c, 200)
+        self.assertIn("text/html", h["Content-Type"])
+        self.assertEqual(head_body, b"")
+        self.assertEqual(int(h["Content-Length"]), len(body))
+
+        c, h, png = self.callh("GET", "/og-image.png")
+        self.assertEqual(c, 200)
+        self.assertEqual(h["Content-Type"], "image/png")
+        self.assertEqual(h["Cache-Control"], "public, max-age=86400")
+        self.assertEqual(h["Content-Length"], str(len(png)))
+        self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertEqual(png[12:16], b"IHDR")
+        width, height = struct.unpack(">II", png[16:24])
+        self.assertEqual((width, height), (1200, 630))
+
+        c, hh, head_png = self.callh("HEAD", "/og-image.png")
+        self.assertEqual(c, 200)
+        self.assertEqual(hh["Content-Type"], "image/png")
+        self.assertEqual(hh["Cache-Control"], "public, max-age=86400")
+        self.assertEqual(head_png, b"")
+        self.assertEqual(hh["Content-Length"], str(len(png)))
+
+        for slug in ("flight-recorder", "mcp-firewall", "escrow-api", "drift-canary", "wallet-guard"):
+            c, hs, hb = self.callh("HEAD", f"/services/{slug}")
+            self.assertEqual(c, 200, slug)
+            self.assertIn("text/html", hs["Content-Type"])
+            self.assertEqual(hb, b"")
+            self.assertGreater(int(hs["Content-Length"]), 0)
 
     def test_pricing(self):
         c, p = self.j("GET", "/api/pricing"); self.assertEqual(p["payment_rails"], ["Stripe", "USDC"])

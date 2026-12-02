@@ -120,10 +120,11 @@ def page_service(s):
     demo = html.escape(json.dumps(s["demo"], indent=1))
     testnet = '<p class="tag">Base Sepolia Testnet — not live on mainnet</p>' if s["slug"] == "escrow-api" else ""
     bullets = "".join(f"<li>{html.escape(b)}</li>" for b in s["bullets"])
+    title = f"{s['title']} — Agent GhOsT77"
+    url = f"{PUBLIC_BASE}/services/{s['slug']}"
+    image = f"{PUBLIC_BASE}/assets/og/{s['slug']}.png"
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(s['title'])} — Agent GhOsT77</title><meta name="description" content="{html.escape(s['tagline'])}">
-<meta property="og:title" content="{html.escape(s['title'])} — Agent GhOsT77"><meta property="og:description" content="{html.escape(s['tagline'])}">
-<meta property="og:image" content="{PUBLIC_BASE}/assets/og/{s['slug']}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{PUBLIC_BASE}/assets/og/{s['slug']}.png"><link rel="canonical" href="{PUBLIC_BASE}/services/{s['slug']}"><meta name="twitter:card" content="summary_large_image">
+<title>{html.escape(title)}</title>{_social_meta(title, s['tagline'], url, image, title)}
 <link rel="icon" href="/assets/icons/{s['slug']}.svg"><style>:root{{--a:{a}}}{CSS}</style></head><body><div class="wrap">
 <p><a href="/">← All Agent GhOsT77 services</a></p>
 <h1><img class="icon" src="/assets/icons/{s['slug']}.svg" alt="">{html.escape(s['title'])}</h1>
@@ -138,13 +139,35 @@ try{{const r=await fetch('{s['endpoint']}',{{method:'POST',headers:{{'Content-Ty
 o.textContent=JSON.stringify(await r.json(),null,1)}}catch(e){{o.textContent='Error: '+e}}}}</script></body></html>"""
 
 
+def _social_meta(title, description, url, image, alt):
+    return (
+        f'<meta name="description" content="{html.escape(description)}">'
+        f'<meta property="og:title" content="{html.escape(title)}">'
+        f'<meta property="og:description" content="{html.escape(description)}">'
+        f'<meta property="og:type" content="website">'
+        f'<meta property="og:url" content="{html.escape(url)}">'
+        f'<meta property="og:image" content="{html.escape(image)}">'
+        f'<meta property="og:image:type" content="image/png">'
+        f'<meta property="og:image:width" content="1200">'
+        f'<meta property="og:image:height" content="630">'
+        f'<meta property="og:image:alt" content="{html.escape(alt)}">'
+        f'<meta name="twitter:card" content="summary_large_image">'
+        f'<meta name="twitter:image" content="{html.escape(image)}">'
+        f'<link rel="canonical" href="{html.escape(url)}">'
+    )
+
+
 def page_index():
     cards = "".join(f"""<a class="card" style="--a:{s['accent']};text-decoration:none;color:inherit" href="/services/{s['slug']}">
 <img class="icon" src="/assets/icons/{s['slug']}.svg" alt=""><b>{html.escape(s['title'])}</b><p>{html.escape(s['tagline'])}</p></a>"""
                     for s in SERVICES)
+    title = "Agent GhOsT77 — Trust tools for AI agents"
+    desc = "Five services to record, scan, settle, monitor and guard AI-agent activity."
+    image = f"{PUBLIC_BASE}/og-image.png"
+    alt = "Agent GhOsT77 — The Evolution of AI Agent Trust. Five verifiable services. © 2026 M.X."
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agent GhOsT77 — Trust tools for AI agents</title><style>:root{{--a:#22d3ee}}{CSS}</style></head><body><div class="wrap">
-<h1>Agent GhOsT77 — trust tools for AI agents</h1><p>Five services to record, scan, settle, monitor and guard AI-agent activity.</p>
+<title>{html.escape(title)}</title>{_social_meta(title, desc, PUBLIC_BASE + "/", image, alt)}<style>:root{{--a:#22d3ee}}{CSS}</style></head><body><div class="wrap">
+<h1>Agent GhOsT77 — trust tools for AI agents</h1><p>{html.escape(desc)}</p>
 <div class="grid">{cards}</div><footer>{COPYRIGHT} · Agent GhOsT77</footer></div></body></html>"""
 
 
@@ -160,8 +183,14 @@ def _static(path):
         return "200 OK", ctype, f.read()
 
 
+def _og_image():
+    full = os.path.join(ROOT, "assets", "og", "og-image.png")
+    with open(full, "rb") as f:
+        return "200 OK", "image/png", f.read()
+
+
 def route(method, path, body, is_trusted=False):
-    if method == "GET":
+    if method in ("GET", "HEAD"):
         if path == "/health":
             return _json("200 OK", {"ok": True, "version": __version__, "services": [s["slug"] for s in SERVICES],
                                     "signing_public_key": SIGNER.public_key_hex,
@@ -172,6 +201,8 @@ def route(method, path, body, is_trusted=False):
                                     "use": "signs all GhOsT77 five-services reports and receipts"})
         if path == "/":
             return "200 OK", "text/html; charset=utf-8", page_index().encode()
+        if path == "/og-image.png":
+            return _og_image()
         m = re.fullmatch(r"/services/([a-z-]+)", path)
         if m and m.group(1) in BY_SLUG:
             return "200 OK", "text/html; charset=utf-8", page_service(BY_SLUG[m.group(1)]).encode()
@@ -268,7 +299,7 @@ def app(environ, start_response):
         n = 0
     is_trusted = trusted(environ)
     limiter = RL_POST if method == "POST" else RL_GET
-    allowed, retry = (True, 0) if (is_trusted or path == "/health" or path.startswith("/assets/")) else limiter.allow(client_ip(environ))
+    allowed, retry = (True, 0) if (is_trusted or path == "/health" or path == "/og-image.png" or path.startswith("/assets/")) else limiter.allow(client_ip(environ))
     extra = []
     if not allowed:
         status, ctype, body = _err("429 Too Many Requests", f"rate limit exceeded, retry in {retry}s")
@@ -286,13 +317,19 @@ def app(environ, start_response):
         except Exception:
             traceback.print_exc()
             status, ctype, body = _err("500 Internal Server Error", "internal error")
+    if path == "/og-image.png":
+        cache = "public, max-age=86400"
+    elif ctype.startswith("application/json"):
+        cache = "no-store"
+    else:
+        cache = "public, max-age=300"
     start_response(status, extra + [("Content-Type", ctype), ("Content-Length", str(len(body))),
                             ("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"),
                             ("Strict-Transport-Security", "max-age=31536000"), ("X-Frame-Options", "DENY"),
                             ("Access-Control-Allow-Origin", "*"),
                             ("X-Content-Type-Options", "nosniff"), ("Referrer-Policy", "no-referrer"),
-                            ("Cache-Control", "no-store" if ctype.startswith("application/json") else "public, max-age=300")])
-    return [body]
+                            ("Cache-Control", cache)])
+    return [b""] if method == "HEAD" else [body]
 
 
 if __name__ == "__main__":
