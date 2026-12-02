@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="flight-recorder">
+<rect width="64" height="64" rx="14" fill="#11111c"/>
+<rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#22d3ee" stroke-opacity=".35"/>
+<rect x="8" y="22" width="14" height="14" rx="3" fill="none" stroke="#22d3ee" stroke-width="3"/>
+<rect x="25" y="22" width="14" height="14" rx="3" fill="none" stroke="#22d3ee" stroke-width="3"/>
+<rect x="42" y="22" width="14" height="14" rx="3" fill="#22d3ee"/>
+<polyline points="22,29 25,29" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="39,29 42,29" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="8,46 20,46 24,40 30,52 35,44 56,44" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

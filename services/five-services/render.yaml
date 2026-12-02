@@ -1,0 +1,12 @@
+# Render Blueprint (NOT deployed — Phase 2 only, after approval). Free plan, separate from the VPS.
+services:
+  - type: web
+    name: ghost77-five-services
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: GHOST77_SIGNING_KEY_HEX
+        sync: false   # set in the Render dashboard; never commit
