@@ -1,2 +1,2 @@
 -r requirements.txt
-Pillow>=10   # only for tools/render_assets.py
+Pillow==13.0.0  # only for tools/render_assets.py
