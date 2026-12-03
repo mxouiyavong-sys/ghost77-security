@@ -279,10 +279,10 @@ def app(environ, start_response):
         raw = environ["wsgi.input"].read(n) if n else b""
         try:
             status, ctype, body = route(method, path, raw, is_trusted)
-        except (KeyError, ValueError, TypeError) as e:
-            status, ctype, body = _err("400 Bad Request", f"bad request: {e}")
-        except RPCError as e:
-            status, ctype, body = _err("503 Service Unavailable", f"RPC unavailable, try again: {str(e)[:120]}")
+        except (KeyError, ValueError, TypeError):
+            status, ctype, body = _err("400 Bad Request", "invalid request parameters")
+        except RPCError:
+            status, ctype, body = _err("503 Service Unavailable", "RPC unavailable, try again")
         except Exception:
             traceback.print_exc()
             status, ctype, body = _err("500 Internal Server Error", "internal error")
